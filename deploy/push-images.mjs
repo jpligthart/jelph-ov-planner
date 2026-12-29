@@ -74,6 +74,7 @@ for (const app of Object.keys(apps)) {
     "docker",
     [
       "buildx", "build",
+      "--pull",
       "--platform", platforms,
       "--file", `Dockerfile.${app}`,
       "--tag", image,
