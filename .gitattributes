@@ -1,0 +1,4 @@
+# Keep LF for files that Linux containers execute or parse as scripts.
+* text=auto
+*.sh text eol=lf
+deploy/*.conf text eol=lf
