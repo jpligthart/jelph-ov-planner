@@ -33,6 +33,10 @@ services:
   web:
     image: ${IMAGE_REGISTRY:-local}/ov-planner-web:${IMAGE_TAG:-latest}
     container_name: jelph-ov-web
+    environment:
+      # Optional Umami analytics; leave unset for none (see .env.example).
+      UMAMI_SCRIPT_URL: ${UMAMI_SCRIPT_URL:-}
+      UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
     build:
       context: .
       dockerfile: Dockerfile.web

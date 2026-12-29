@@ -138,6 +138,9 @@ export type AlternativesRequest = {
   toLng: number;
   readyAt: string;
   arrival: string;
+  plannedDeparture: string;
+  plannedScheduledDeparture?: string;
+  plannedModality?: string;
   maxWalkMeters?: number;
 };
 

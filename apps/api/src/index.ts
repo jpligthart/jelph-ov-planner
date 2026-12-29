@@ -41,6 +41,9 @@ const AlternativesBodySchema = z.object({
   toLng: z.number().min(-180).max(180),
   readyAt: z.string().max(64),
   arrival: z.string().max(64),
+  plannedDeparture: z.string().max(64).optional(),
+  plannedScheduledDeparture: z.string().max(64).optional(),
+  plannedModality: z.string().max(64).optional(),
   maxWalkMeters: z.number().int().positive().max(5000).optional(),
 });
 

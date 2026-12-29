@@ -152,6 +152,7 @@ Beheer:
 - **Iemand toevoegen / wachtwoord wijzigen / verwijderen** — `AUTH_USERS` aanpassen en `docker compose up -d` (herstart de API). Verwijderen of een nieuw wachtwoord beëindigt ook bestaande sessies van die persoon.
 - **Iedereen uitloggen** — nieuw `AUTH_SECRET` en herstarten.
 - **Limieten** — `PLAN_LIMIT_PER_5_MIN` / `SEARCH_LIMIT_PER_5_MIN` (zie `.env.example`).
+- **Umami (optioneel)** — `UMAMI_SCRIPT_URL` en `UMAMI_WEBSITE_ID` in `.env`, dan `docker compose up -d`. De web-container voegt het script toe en staat het Umami-domein toe in de CSP; leeg of ongeldig betekent geen tracking.
 
 ## API
 

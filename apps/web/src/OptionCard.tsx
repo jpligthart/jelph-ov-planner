@@ -354,6 +354,12 @@ type Connection = {
   lat: number;
   lng: number;
   readyAt: string;
+  /** Departure of the last vehicle — backups must leave after this. */
+  plannedDeparture: string;
+  /** Its timetable departure, to recognise it whatever its delay. */
+  plannedScheduledDeparture?: string;
+  /** Modality of that vehicle, e.g. "BUS 318". */
+  plannedModality?: string;
   /** The change can't be made, e.g. because the train before runs late. */
   missed: boolean;
 };
@@ -369,12 +375,22 @@ function lastConnection(legs: PlanLeg[]): Connection | null {
   const last = rides[rides.length - 1]!;
   const lat = before.destinationLat ?? last.originLat;
   const lng = before.destinationLng ?? last.originLng;
-  if (lat === undefined || lng === undefined || !before.plannedArrival) return null;
+  if (
+    lat === undefined ||
+    lng === undefined ||
+    !before.plannedArrival ||
+    !last.plannedDeparture
+  ) {
+    return null;
+  }
   return {
     stop: before.destination,
     lat,
     lng,
     readyAt: before.plannedArrival,
+    plannedDeparture: last.plannedDeparture,
+    plannedScheduledDeparture: last.scheduledDeparture,
+    plannedModality: last.modality,
     missed: last.missedConnection === true,
   };
 }
@@ -477,6 +493,9 @@ export function OptionCard({
       toLng: destination.lng,
       readyAt: connection.readyAt,
       arrival: arrive.toISOString(),
+      plannedDeparture: connection.plannedDeparture,
+      plannedScheduledDeparture: connection.plannedScheduledDeparture,
+      plannedModality: connection.plannedModality,
       maxWalkMeters: SEARCH_RADIUS_METERS,
     })
       .catch(() => [])
