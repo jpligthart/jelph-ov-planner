@@ -20,6 +20,6 @@
     "typecheck": "npm run typecheck -w @jelph/planner && npm run typecheck -w @jelph/api && npm run typecheck -w @jelph/cli && npm run typecheck -w @jelph/mcp && npm run typecheck -w @jelph/web"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   }
 }
